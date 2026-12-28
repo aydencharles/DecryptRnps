@@ -22,8 +22,6 @@ With no arguments, the payload decrypts these bundles into `/data`:
 - `/mnt/rnps/apps/NPXS40002/application.ps.bundle` → `/data/NPXS40002.ota.bin`
 - `/mnt/rnps/apps/NPXS40008/application.ps.bundle` → `/data/NPXS40008.ota.bin`
 
-Pass input and output paths in pairs to decrypt other bundles:
+## Credit
 
-```sh
-decrypt_rnps.elf /path/in.ps.bundle /data/out.bin
-```
+Based on [decrypt_rnps](https://github.com/zecoxao/decrypt_rnps) by [zecoxao](https://github.com/zecoxao), with contributions from [EchoStretch](https://github.com/EchoStretch).

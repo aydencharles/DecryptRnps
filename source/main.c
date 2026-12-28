@@ -210,22 +210,9 @@ done:
     return res;
 }
 
-int main(int argc, char **argv) {
+int main(void) {
     int failed = 0;
     int i;
-
-    if (argc > 1) {
-        if (((argc - 1) % 2) != 0) {
-            printf_notification("usage: input output [input output ...]");
-            return 1;
-        }
-        for (i = 1; i < argc; i += 2) {
-            if (decrypt(argv[i], argv[i + 1]) != 0) {
-                failed++;
-            }
-        }
-        return failed ? 1 : 0;
-    }
 
     for (i = 0; i < (int)(sizeof(k_default_jobs) / sizeof(k_default_jobs[0])); i++) {
         if (decrypt(k_default_jobs[i].input, k_default_jobs[i].output) != 0) {
