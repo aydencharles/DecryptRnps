@@ -15,7 +15,7 @@ make
 
 ## Usage
 
-With no arguments, the payload decrypts these bundles into `/data`:
+The payload takes no arguments. When it runs, it decrypts these bundles into `/data`:
 
 - `/system_ex/rnps/apps/NPXS40002/application.ps.bundle` → `/data/NPXS40002.original.bin`
 - `/system_ex/rnps/apps/NPXS40008/application.ps.bundle` → `/data/NPXS40008.original.bin`
