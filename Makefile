@@ -1,33 +1,25 @@
-CC      := gcc
-AS      := gcc
-ODIR    := build
-SDIR    := source
-IDIRS   := -I. -Iinclude
-LDIRS   := -L. -Llib
-CFLAGS  := $(IDIRS) -fno-builtin -nostdlib -Wall -m64 -fPIC -mcmodel=small
-SFLAGS  := -fno-builtin -nostartfiles -nostdlib -fPIC -mcmodel=small
-LFLAGS  := $(LDIRS) -Xlinker -T linker.x -Wl,--build-id=none
-CFILES  := $(wildcard $(SDIR)/*.c)
-SFILES  := $(wildcard $(SDIR)/*.s)
-OBJS    := $(patsubst $(SDIR)/%.c, $(ODIR)/%.o, $(CFILES)) $(patsubst $(SDIR)/%.s, $(ODIR)/%.o, $(SFILES))
+PS5_HOST ?= ps5
+PS5_PORT ?= 9021
 
-LIBS :=
+ifdef PS5_PAYLOAD_SDK
+    include $(PS5_PAYLOAD_SDK)/toolchain/prospero.mk
+else
+    $(error PS5_PAYLOAD_SDK is undefined)
+endif
 
-TARGET = decrypt_rnps.elf
+ELF := decrypt_rnps.elf
 
-$(TARGET): $(ODIR) $(OBJS)
-	$(CC) crt0.s $(ODIR)/*.o -o $(TARGET) $(CFLAGS) $(LFLAGS) $(LIBS)
+CFLAGS := -Wall -Werror -g
 
-$(ODIR)/%.o: $(SDIR)/%.c
-	$(CC) -c -o $@ $< $(CFLAGS)
+all: $(ELF)
 
-$(ODIR)/%.o: $(SDIR)/%.s
-	$(AS) -c -o $@ $< $(SFLAGS)
-
-$(ODIR):
-	@mkdir $@
-
-.PHONY: clean
+$(ELF): source/main.c
+	$(CC) $(CFLAGS) -o $@ $^
 
 clean:
-	rm -f $(shell basename $(CURDIR)).elf $(TARGET) $(ODIR)/*.o
+	rm -f $(ELF)
+
+test: $(ELF)
+	$(PS5_DEPLOY) -h $(PS5_HOST) -p $(PS5_PORT) $^
+
+.PHONY: all clean test
